@@ -122,7 +122,18 @@ async function run() {
             }
           }
         }
-        assert(await p.locator("#next").isDisabled());
+        assert.equal(await p.locator("#next").getAttribute("aria-label"), "Turn to writing page");
+        await p.waitForTimeout(230);
+        await step(1);
+        await check(counts.length + 1);
+        await p.waitForSelector('.entry[style*="opacity: 1"]');
+        assert(await entry.evaluate(field => field === document.activeElement));
+        assert.equal(await entry.inputValue(), "First words");
+        assert.equal(await stage.getAttribute("data-scenes"), "0");
+        await p.keyboard.type("!");
+        assert((await entry.inputValue()).includes("!"));
+        await p.getByText("Done", {exact:true}).click();
+        await verifyScene(counts.length, counts.at(-1));
         for (let i = counts.length - 1; i >= 0; i--) {
           for (let n = counts[i]; n > 0; n--) {
             await p.waitForTimeout(230);

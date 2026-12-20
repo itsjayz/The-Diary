@@ -4,7 +4,7 @@ export function journalEditor(stage: HTMLElement, single: () => boolean, close: 
   const panel = document.createElement("section");
   panel.className = "entry";
   panel.hidden = true;
-  panel.innerHTML = '<time></time><textarea aria-label="Journal entry" placeholder="Dear diary, today?"></textarea><footer><span role="status"></span><button type="button">Done</button></footer>';
+  panel.innerHTML = '<time></time><textarea aria-label="Journal entry" placeholder="Dear diary, today&hellip;"></textarea><footer><span role="status"></span><button type="button">Done</button></footer>';
   document.querySelector("main")!.append(panel);
   const field = panel.querySelector("textarea")!;
   const feedback = panel.querySelector("span")!;

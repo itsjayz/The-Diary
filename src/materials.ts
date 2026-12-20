@@ -69,5 +69,6 @@ export async function materials() {
   const front = leaf(true),
     left = leaf(false, true),
     right = leaf(false);
-  return { pages: [front, left, right, left, right], cover, spread };
+  // The last spread stays free of poem textures for the journal entry.
+  return { pages: [front, left, right, left, right, left, right], cover, spread };
 }

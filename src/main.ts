@@ -44,7 +44,8 @@ async function start() {
   let busy = false;
   let target = 0;
   const single = () => book.view === "single";
-  const last = () => (single() ? pages.length - 1 : (pages.length - 1) / 2);
+  // On phones stop on the left writing page, before its blank facing page.
+  const last = () => (single() ? leaves.length + 1 : (pages.length - 1) / 2);
   const position = () =>
     single() ? book.currentPage : Math.ceil(book.currentPage / 2);
   let writing = false;
@@ -52,7 +53,7 @@ async function start() {
   const editor = journalEditor(stage, single, finishWriting);
   function visible() {
     const i = position();
-    return !i ? [] : single() ? [leaves[i - 1]] : leaves.slice(2 * i - 2, 2 * i);
+    return !i ? [] : single() ? leaves.slice(i - 1, i) : leaves.slice(2 * i - 2, 2 * i);
   }
   function update() {
     if (writing) return;
@@ -71,7 +72,8 @@ async function start() {
     prev.disabled = !i;
     prev.ariaLabel = Number(stage.dataset.scenes) > 1 ? "Previous illustration" : "Previous page";
     next.disabled = i === last() && !pending;
-    next.ariaLabel = !i ? "Open journal" : pending ? "Next illustration" : "Next page";
+    next.ariaLabel = !i ? "Open journal" : pending ? "Next illustration"
+      : i === last() - 1 ? "Turn to writing page" : "Next page";
     status.textContent =
       i === 0
         ? matchMedia("(pointer:coarse)").matches
@@ -88,6 +90,10 @@ async function start() {
     const current = visible();
     current.forEach(leaf => leaf.leave());
     editor.open();
+    if (!current.length) {
+      editor.reveal();
+      return;
+    }
     const start = performance.now();
     const duration = reduced.matches ? 0 : 720;
     function retreat(now: number) {
@@ -104,6 +110,10 @@ async function start() {
     editor.hide();
     writing = false;
     nav.hidden = false;
+    if (position() === last()) {
+      void turn(-1).then(() => write.focus({ preventScroll: true }));
+      return;
+    }
     update();
     write.focus({ preventScroll: true });
   }
@@ -155,6 +165,7 @@ async function start() {
       busy = false;
       target = position();
       update();
+      if (step > 0 && position() === last()) beginWriting();
     }
   }
   prev.onclick = () => turn(-1);

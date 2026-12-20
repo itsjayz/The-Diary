@@ -13,6 +13,8 @@ Scroll or swipe to start a line and its illustration. Further gestures during a 
 
 Start typing or choose Write to retract the visible ink and open the editor. The first keystrokes go straight into the draft during the 720 ms transition. Scroll back or swipe down to exit writing and close the diary. Within a long entry, scroll to the top first and then use a fresh gesture. Done or Escape returns to the poem. A single draft is stored in this browser’s local storage under `still.entry.v1`. Clear the text to remove it. Anyone with access to the same browser profile can read the draft.
 
+After the seventh illustration finishes, scroll forward once more to turn to a fresh writing page. The editor opens on the left and restores any saved draft. Done or Escape turns back to the last illustration.
+
 ## Background music
 Use the speaker button to play or pause music. Playback starts only on request. The journal loops `public/still-morning.wav`, a 20-second instrumental generated in ElevenLabs from a text prompt for felt piano and viola. The recording has short fades at the loop boundary and a 4 dB reduction applied directly to the audio file.
 
