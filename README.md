@@ -1,6 +1,6 @@
-# Still — The Listening Diary
+# hey Diary — The Listening Diary
 
-Still is a scroll-driven digital journal experience. The user opens a journal and moves through its pages physically by scrolling. Each spread reveals part of a poem and a metaphorical line-art illustration. The final spread invites the user to write.
+hey Diary is a scroll-driven digital journal experience. The user opens a journal and moves through its pages physically by scrolling. Each spread reveals part of a poem and a metaphorical line-art illustration. The final spread invites the user to write.
 
 ## Run the journal
 Install with `npm ci` and launch with `npm run dev`. Open the local address printed by Vite. Scroll, swipe or use the arrow keys or buttons.
