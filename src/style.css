@@ -1,0 +1,129 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #ecebe9;
+  color: #342f2b;
+  font:
+    14px system-ui,
+    sans-serif;
+  overflow: hidden;
+}
+main {
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  touch-action: pinch-zoom;
+}
+#stage {
+  position: absolute;
+  inset: -6dvh 0 6dvh;
+  pointer-events: none;
+  --flipbook-inset: 0px;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 2px #30241540) drop-shadow(1px 8px 8px #392c1c24);
+}
+nav {
+  position: absolute;
+  bottom: max(2.5dvh, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button {
+  border: 1px solid #443b312e;
+  border-radius: 50%;
+  background: #ffffff40;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+button:enabled:hover {
+  background: #fffc;
+}
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#music {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 1;
+}
+#music[aria-pressed="false"] .playing,
+#music[aria-pressed="true"] .muted { display: none; }
+#music-notice {
+  position: absolute;
+  top: max(24px, env(safe-area-inset-top));
+  right: 66px;
+  font-size: 12px;
+}
+svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+output {
+  min-width: 104px;
+  text-align: center;
+  font:
+    14px system-ui,
+    sans-serif;
+}
+@media (max-height: 550px) {
+  #stage {
+    inset: -7dvh 0 7dvh;
+  }
+  nav {
+    bottom: 1vh;
+  }
+}
+.transcript {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre;
+}
+
+.entry:not([hidden]) {
+  position: absolute;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.65em;
+  color: #332e2a;
+  touch-action: pan-y;
+}
+.entry textarea {
+  min-height: 0;
+  width: 100%;
+  padding: 0;
+  font: 1em/1.65 Georgia, serif;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  overscroll-behavior: contain;
+}
+.entry time, .entry footer { font-size: 12px; color: #645851; }
+.entry footer { display: flex; align-items: center; justify-content: space-between; }
+.entry button, #write { border-radius: 22px; width: auto; padding: 0 14px; }
+button[hidden], nav[hidden] { display: none; }
+main:has(.entry:not([hidden])) { touch-action: pan-y pinch-zoom; }
+

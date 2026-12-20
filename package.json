@@ -1,0 +1,21 @@
+{
+  "name": "still-journal",
+  "version": "1.0.0",
+  "description": "Still is a scroll-driven digital journal experience. The user opens a journal and moves through its pages physically by scrolling. Each spread reveals part of a poem and a metaphorical line-art illustration. The final spread invites the user to write.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "test": "node tests/journal.cjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "three": "^0.179.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.179.0",
+    "playwright": "^1.65.1",
+    "typescript": "5.9",
+    "vite": "^7.3.8"
+  },
+  "private": true
+}

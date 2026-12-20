@@ -1,0 +1,33 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Still</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main aria-label="Still journal">
+      <div id="stage" aria-hidden="true"></div>
+      <button id="music" aria-label="Background music" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10h4l5-5v14l-5-5H3z"/>
+          <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+          <path class="playing" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+        </svg>
+      </button>
+      <span id="music-notice" role="status"></span>
+      <nav aria-label="Turn pages">
+        <button id="prev" aria-label="Previous page" disabled>
+          <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+        </button>
+        <output aria-live="polite"></output>
+        <button id="next" aria-label="Open journal" disabled>
+          <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+        </button>
+        <button id="write" hidden>Write</button>
+      </nav>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
